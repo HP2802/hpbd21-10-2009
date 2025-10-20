@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Thiệp Chúc Mừng Sinh Nhật</title>
+<style>
+  body {
+    margin: 0; 
+    height: 100vh; 
+    background: linear-gradient(to bottom, #fff7f0, #f0f7ff);
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center;
+    color: #9c27b0;
+    text-align: center;
+  }
+  h1 {
+    font-size: 3em; 
+    margin-bottom: 0.2em;
+  }
+  .icon-row {
+    font-size: 3em;
+    margin: 0.7em 0 0.2em 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+  }
+  p {
+    font-size: 1.5em; 
+    margin-top: 0;
+    max-width: 600px;
+    line-height: 1.5;
+  }
+  .flower {
+    position: fixed;
+    top: -10vh;
+    width: 28px;
+    height: 28px;
+    background: url('https://i.ibb.co/9bYk2yF/flower.png') no-repeat center/contain;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to {
+      transform: translateY(110vh) rotate(360deg);
+    }
+  }
+  audio {
+    display: none;
+  }
+</style>
+</head>
+<body>
+  <h1>Chúc Mừng Sinh Nhật!</h1>
+  <div class="icon-row">
+    🎂 🐮
+  </div>
+  <p>Chúc Quỳnh Lan sinh nhật vui vẻ 🎉<br>
+    Tuổi mới luôn vui vẻ, học giỏi, xinh đẹp và mau ăn chóng lớn nha 😋
+  </p>
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-birthday.mp3" type="audio/mpeg" />
+  </audio>
+  
+  <script>
+    for(let i = 0; i < 40; i++) {
+      let flower = document.createElement('div');
+      flower.classList.add('flower');
+      flower.style.left = Math.random() * 100 + 'vw';
+      flower.style.animationDuration = (3 + Math.random() * 4) + 's';
+      flower.style.opacity = Math.random();
+      flower.style.fontSize = (10 + Math.random() * 16) + 'px';
+      document.body.appendChild(flower);
+    }
+  </script>
+</body>
+</html>
